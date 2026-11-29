@@ -2,7 +2,7 @@ import { router } from '@inertiajs/react';
 
 export interface UpsertData {
     routeName: string;
-    method: 'post' | 'put';
+    method: 'post' | 'put' | 'patch';
     params?: Record<string, any>;
     data: Parameters<typeof router.post>[1];
     setSpinner: (value: boolean) => void;

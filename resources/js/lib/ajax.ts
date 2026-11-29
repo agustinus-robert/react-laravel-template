@@ -15,6 +15,7 @@ export function upsertData({
     router.visit(route(routeName, params), {
         method,
         data,
+        forceFormData: true,
         ...ajaxCallbacks(),
         onStart: () => {
             setSpinner(true);

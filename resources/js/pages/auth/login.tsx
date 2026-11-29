@@ -379,7 +379,7 @@ export default function Login({ status, canResetPassword }: Props) {
                             : undefined
                     }
                 >
-                    Laravel React Template{' '}
+                    Laravel React Template
                     <span className="font-semibold">v.1</span>
                 </footer>
             </div>
