@@ -1,6 +1,7 @@
 import type { Datatable } from './types';
 import { Link } from '@inertiajs/react';
 import { route } from 'ziggy-js';
+import { Pencil, Trash } from 'lucide-react';
 
 export default function Datatable2({
     link,
@@ -43,33 +44,70 @@ export default function Datatable2({
                                     tbodycol.map(function (row) {
                                         return (
                                             <tr key={row.key}>
-                                                {theadcol?.map(function (col) {
-                                                    return (
-                                                        <td
-                                                            key={col.key}
-                                                            className="px-4 py-3 text-nowrap"
-                                                        >
-                                                            {!row.value.id ? (
-                                                                row.value[
-                                                                    col.key
-                                                                ]
-                                                            ) : (
-                                                                <Link
-                                                                    href={route(
-                                                                        link.rname,
-                                                                        Number(
-                                                                            row
-                                                                                .value
-                                                                                .id,
-                                                                        ),
-                                                                    )}
-                                                                >
-                                                                    Edit
-                                                                </Link>
-                                                            )}
-                                                        </td>
-                                                    );
-                                                })}
+                                                {theadcol?.map(
+                                                    function (col, index) {
+                                                        return (
+                                                            <td
+                                                                key={col.key}
+                                                                className="px-4 py-3 text-nowrap"
+                                                            >
+                                                                {String(
+                                                                    col.key,
+                                                                ) === 'id' ? (
+                                                                    <div className="d-flex gap-2">
+                                                                        <Link
+                                                                            className="btn btn-outline-warning btn-sm"
+                                                                            href={route(
+                                                                                link.rname,
+                                                                                Number(
+                                                                                    row
+                                                                                        .value
+                                                                                        .id,
+                                                                                ),
+                                                                            )}
+                                                                        >
+                                                                            <Pencil
+                                                                                className="me-2"
+                                                                                size={
+                                                                                    18
+                                                                                }
+                                                                            />
+                                                                            Edit
+                                                                        </Link>
+
+                                                                        <Link
+                                                                            className="btn btn-outline-danger btn-sm"
+                                                                            href={route(
+                                                                                link.rname,
+                                                                                Number(
+                                                                                    row
+                                                                                        .value
+                                                                                        .id,
+                                                                                ),
+                                                                            )}
+                                                                        >
+                                                                            <Trash
+                                                                                className="me-2"
+                                                                                size={
+                                                                                    18
+                                                                                }
+                                                                            />
+                                                                            Delete
+                                                                        </Link>
+                                                                    </div>
+                                                                ) : String(
+                                                                      col.key,
+                                                                  ) !== 'no' ? (
+                                                                    row.value[
+                                                                        col.key
+                                                                    ]
+                                                                ) : (
+                                                                    index + 1
+                                                                )}
+                                                            </td>
+                                                        );
+                                                    },
+                                                )}
                                             </tr>
                                         );
                                     })
