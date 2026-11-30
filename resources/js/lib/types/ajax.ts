@@ -1,4 +1,5 @@
 import { router } from '@inertiajs/react';
+import type { FormDataConvertible } from '@inertiajs/core';
 
 export interface UpsertData {
     routeName: string;
@@ -12,7 +13,7 @@ export interface UpsertData {
 
 export interface GetData {
     routeName: string;
-    data?: Record<string, string | number | object>;
+    data?: Record<string, FormDataConvertible>;
     setSpinner: (value: boolean) => void;
     setErrors: (errors: Record<string, string>) => void;
 }
