@@ -16,7 +16,14 @@ export default function Index() {
                 id: 1,
                 name: 'Iphone XR',
                 slug: 'iphone-xr',
-                action: 'edit',
+            },
+        },
+        {
+            key: 2,
+            value: {
+                id: 1,
+                name: 'Iphone 11',
+                slug: 'iphone-11',
             },
         },
     ];
