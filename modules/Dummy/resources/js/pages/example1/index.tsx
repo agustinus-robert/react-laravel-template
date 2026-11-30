@@ -28,6 +28,13 @@ export default function Index() {
         },
     ];
 
+    let excel = [
+        {
+            export: true,
+            import: true,
+        },
+    ];
+
     return (
         <Datatable2
             link={{ rname: 'dummy.index', param: 1 }}
@@ -40,6 +47,7 @@ export default function Index() {
                 from: 0,
                 total: 0,
             }}
+            excelExtra={excel}
         />
     );
 }
