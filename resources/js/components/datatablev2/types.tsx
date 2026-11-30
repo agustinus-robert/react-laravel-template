@@ -24,10 +24,16 @@ export interface FooterTab {
     total: number;
 }
 
+export interface ExcelExtra {
+    import: boolean;
+    export: boolean;
+}
+
 export interface Datatable {
     link: Tlink;
     heading: Heading;
     theadcol: TheadCol[];
     tbodycol: TbodyCol[];
     footer: FooterTab;
+    excelExtra?: ExcelExtra[];
 }

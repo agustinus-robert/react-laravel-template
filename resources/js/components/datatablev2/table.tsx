@@ -1,7 +1,7 @@
 import type { Datatable } from './types';
 import { Link } from '@inertiajs/react';
 import { route } from 'ziggy-js';
-import { Pencil, Trash } from 'lucide-react';
+import { Pencil, Trash, Download, Upload, Plus } from 'lucide-react';
 
 export default function Datatable2({
     link,
@@ -9,16 +9,53 @@ export default function Datatable2({
     theadcol,
     tbodycol,
     footer,
+    excelExtra,
 }: Datatable) {
+    console.log(excelExtra);
     return (
         <div className="container-fluid py-3">
             <div className="card shadow-sm rounded-3 border-0">
                 <div className="card-header bg-white border-bottom py-3 px-4 d-flex justify-content-between align-items-center">
                     <h5 className="mb-0 fw-semibold">{heading?.head}</h5>
 
-                    <Link href={route(link.rname)} className="btn btn-primary">
-                        Tambah
-                    </Link>
+                    <div className="d-flex align-items-center gap-2">
+                        {route().has(link.rname + '.export') &&
+                            excelExtra?.[0]?.export == true && (
+                                <Link
+                                    href={route(link.rname + '.export')}
+                                    className="btn btn-outline-success btn-sm"
+                                >
+                                    <Download size={16} className="me-2" />
+                                    Export
+                                </Link>
+                            )}
+
+                        {route().has(link.rname + '.import') &&
+                            excelExtra?.[0]?.import == true && (
+                                <Link
+                                    href={route(link.rname + '.import')}
+                                    className="btn btn-outline-secondary btn-sm"
+                                >
+                                    <Upload size={16} className="me-2" />
+                                    Import
+                                </Link>
+                            )}
+
+                        {((excelExtra?.[0]?.import &&
+                            route().has(link.rname + '.import')) ||
+                            (excelExtra?.[0]?.export &&
+                                route().has(link.rname + '.export'))) && (
+                            <div className="vr mx-2"></div>
+                        )}
+
+                        <Link
+                            href={route(link.rname)}
+                            className="btn btn-primary btn-sm"
+                        >
+                            <Plus size={16} className="me-2" />
+                            Tambah
+                        </Link>
+                    </div>
                 </div>
 
                 <div className="card-body p-0">
@@ -134,7 +171,6 @@ export default function Datatable2({
                     </div>
                 </div>
 
-                {/* Card Footer */}
                 <div className="card-footer bg-white border-top px-4 py-3">
                     <div className="d-flex justify-content-between align-items-center gap-3 flex-wrap">
                         <small className="text-muted">
