@@ -3,7 +3,7 @@ import { router } from '@inertiajs/react';
 export interface UpsertData {
     routeName: string;
     method: 'post' | 'put' | 'patch';
-    params?: Record<string, any>;
+    params?: Record<string, string | number>;
     data: Parameters<typeof router.post>[1];
     setSpinner: (value: boolean) => void;
     setProgress: (value: number) => void;
@@ -12,20 +12,20 @@ export interface UpsertData {
 
 export interface GetData {
     routeName: string;
-    data?: Record<string, any>;
+    data?: Record<string, string | number | object>;
     setSpinner: (value: boolean) => void;
     setErrors: (errors: Record<string, string>) => void;
 }
 
 export interface EditData {
     routeName: string;
-    params: Record<string, any>;
+    params: Record<string, string | number>;
     setSpinner: (value: boolean) => void;
     setErrors: (errors: Record<string, string>) => void;
 }
 
 export interface DeleteData {
     routeName: string;
-    params: Record<string, any>;
+    params: Record<string, string | number>;
     setSpinner: (value: boolean) => void;
 }
