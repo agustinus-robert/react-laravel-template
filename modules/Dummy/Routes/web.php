@@ -1,14 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\Dummy\Controllers\DummyController;
 
 Route::middleware('web')
-    ->prefix('dummy')
-    ->as('dummy.')
     ->group(function () {
-
-        Route::get('/', function () {
-            return 'Dummy Module';
-        })->name('index');
-
+        Route::resource('dummy', DummyController::class);
     });

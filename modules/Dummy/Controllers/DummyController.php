@@ -8,10 +8,10 @@ use Inertia\Inertia;
 class DummyController extends Controller
 {
     public function index(){
-
+        return Inertia::render('dummy/example1/index');
     }
 
     public function create(){
-        return Inertia::render('dummy/example1/form');
+        return Inertia::render('dummy/example1/from');
     }
 }
