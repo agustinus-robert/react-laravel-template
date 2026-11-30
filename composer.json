@@ -20,6 +20,7 @@
         "laravel/wayfinder": "^0.1.14",
         "maatwebsite/excel": "*",
         "php-open-source-saver/jwt-auth": "*",
+        "spatie/laravel-backup": "*",
         "tightenco/ziggy": "*"
     },
     "require-dev": {
