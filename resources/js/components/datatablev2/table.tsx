@@ -1,0 +1,142 @@
+import type { Datatable } from './types';
+import { Link } from '@inertiajs/react';
+import { route } from 'ziggy-js';
+
+export default function Datatable2({
+    link,
+    heading,
+    theadcol,
+    tbodycol,
+    footer,
+}: Datatable) {
+    return (
+        <div className="container-fluid py-3">
+            <div className="card shadow-sm rounded-3 border-0">
+                <div className="card-header bg-white border-bottom py-3 px-4 d-flex justify-content-between align-items-center">
+                    <h5 className="mb-0 fw-semibold">{heading?.head}</h5>
+
+                    <Link href={route(link.rname)} className="btn btn-primary">
+                        Tambah
+                    </Link>
+                </div>
+
+                <div className="card-body p-0">
+                    <div className="table-responsive">
+                        <table className="table-hover mb-0 table align-middle">
+                            <thead className="table-light">
+                                <tr>
+                                    {theadcol?.map(function (col) {
+                                        return (
+                                            <th
+                                                key={col.key}
+                                                className="px-4 py-3 text-secondary small fw-semibold text-nowrap"
+                                            >
+                                                {col.value}
+                                            </th>
+                                        );
+                                    })}
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {tbodycol && tbodycol.length > 0 ? (
+                                    tbodycol.map(function (row) {
+                                        return (
+                                            <tr key={row.key}>
+                                                {theadcol?.map(function (col) {
+                                                    return (
+                                                        <td
+                                                            key={col.key}
+                                                            className="px-4 py-3 text-nowrap"
+                                                        >
+                                                            {!row.value.id ? (
+                                                                row.value[
+                                                                    col.key
+                                                                ]
+                                                            ) : (
+                                                                <Link
+                                                                    href={route(
+                                                                        link.rname,
+                                                                        Number(
+                                                                            row
+                                                                                .value
+                                                                                .id,
+                                                                        ),
+                                                                    )}
+                                                                >
+                                                                    Edit
+                                                                </Link>
+                                                            )}
+                                                        </td>
+                                                    );
+                                                })}
+                                            </tr>
+                                        );
+                                    })
+                                ) : (
+                                    <tr>
+                                        <td
+                                            colSpan={theadcol?.length || 1}
+                                            className="py-5 text-center"
+                                        >
+                                            <div className="text-muted">
+                                                <div className="mb-2">
+                                                    <i className="bi bi-inbox fs-2"></i>
+                                                </div>
+                                                <div className="fw-medium">
+                                                    Belum ada data
+                                                </div>
+                                                <small>
+                                                    Data belum tersedia untuk
+                                                    ditampilkan.
+                                                </small>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                {/* Card Footer */}
+                <div className="card-footer bg-white border-top px-4 py-3">
+                    <div className="d-flex justify-content-between align-items-center gap-3 flex-wrap">
+                        <small className="text-muted">
+                            Menampilkan {footer?.from ?? 0} dari{' '}
+                            {footer?.total ?? 0} data
+                        </small>
+
+                        <div className="d-flex align-items-center gap-2">
+                            <button
+                                type="button"
+                                className="btn btn-sm btn-outline-secondary rounded-2"
+                                disabled={!footer || footer.current_page <= 1}
+                            >
+                                <i className="bi bi-chevron-left me-1"></i>
+                                Previous
+                            </button>
+
+                            <span className="small fw-semibold text-secondary px-2">
+                                {footer?.current_page ?? 0} /{' '}
+                                {footer?.last_page ?? 0}
+                            </span>
+
+                            <button
+                                type="button"
+                                className="btn btn-sm btn-outline-secondary rounded-2"
+                                disabled={
+                                    !footer ||
+                                    footer.current_page >= footer.last_page
+                                }
+                            >
+                                Next
+                                <i className="bi bi-chevron-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}

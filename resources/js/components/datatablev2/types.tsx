@@ -1,0 +1,33 @@
+export interface Tlink {
+    rname: string;
+    param: number;
+}
+
+export interface Heading {
+    head: string;
+}
+
+export interface TheadCol {
+    key: string | number;
+    value: any;
+}
+
+export interface TbodyCol {
+    key: string | number;
+    value: Record<string, string | number | boolean | null>;
+}
+
+export interface FooterTab {
+    current_page: number;
+    last_page: number;
+    from: number | null;
+    total: number;
+}
+
+export interface Datatable {
+    link: Tlink;
+    heading: Heading;
+    theadcol: TheadCol[];
+    tbodycol: TbodyCol[];
+    footer: FooterTab;
+}
