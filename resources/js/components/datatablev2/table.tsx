@@ -1,7 +1,19 @@
+import React, { useState } from 'react';
 import type { Datatable } from './types';
 import { Link } from '@inertiajs/react';
 import { route } from 'ziggy-js';
-import { Pencil, Trash, Download, Upload, Plus } from 'lucide-react';
+import type { ChangeEvent, FormElement } from '@/lib/types/form';
+import { getData } from '@/lib/ajax';
+
+import {
+    Pencil,
+    Trash,
+    Download,
+    Upload,
+    Plus,
+    Search,
+    RefreshCcw,
+} from 'lucide-react';
 
 export default function Datatable2({
     link,
@@ -10,8 +22,82 @@ export default function Datatable2({
     tbodycol,
     footer,
     excelExtra,
+    search,
 }: Datatable) {
-    console.log(excelExtra);
+    const [form, setForm] = useState<Record<string, string>>({});
+    const [spinner, setSpinner] = useState(false);
+    const [errors, setErrors] = useState<Record<string, string>>({});
+
+    function handleChange(e: ChangeEvent) {
+        setForm({
+            ...form,
+            [e.target.name]: e.target.value,
+        });
+    }
+
+    function select(
+        label: string,
+        attr: string,
+        data: Record<string, string | number> = {},
+        col: string = 'col-md-3',
+    ) {
+        return (
+            <div className={col}>
+                <label className="form-label small fw-semibold">{label}</label>
+                <select
+                    name={attr}
+                    className="form-control"
+                    value={form[attr] ?? ''}
+                    onChange={handleChange}
+                >
+                    <option value="">Pilih {label}</option>
+
+                    {Object.entries(data).map(function ([key, value]) {
+                        return (
+                            <option key={key} value={key}>
+                                {value}
+                            </option>
+                        );
+                    })}
+                </select>
+            </div>
+        );
+    }
+
+    function inputer(label: string, attr: string, col?: string) {
+        return (
+            <div className={col}>
+                <label className="form-label small fw-semibold">{label}</label>
+                <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Cari nama atau slug..."
+                    value={form[attr] ?? ''}
+                    onChange={handleChange}
+                />
+            </div>
+        );
+    }
+
+    function date(label: string, attr: string, col?: string) {
+        return (
+            <div className={col}>
+                <label className="form-label small fw-semibold">{label}</label>
+                <input type="date" value={form[attr]} />
+            </div>
+        );
+    }
+
+    function handleSubmit(e: FormElement) {
+        e.preventDefault();
+        getData({
+            routeName: String(link),
+            data: form,
+            setSpinner,
+            setErrors,
+        });
+    }
+
     return (
         <div className="container-fluid py-3">
             <div className="card shadow-sm rounded-3 border-0">
@@ -59,6 +145,54 @@ export default function Datatable2({
                 </div>
 
                 <div className="card-body p-0">
+                    {search && search.length > 0 && (
+                        <form onSubmit={handleSubmit}>
+                            <div className="rounded-3 bg-light p-3 mb-3 border">
+                                <div className="row g-3 align-items-end">
+                                    {search?.map(function (value, index) {
+                                        return (
+                                            <React.Fragment key={index}>
+                                                {value?.type == 'text'
+                                                    ? inputer(
+                                                          value.label,
+                                                          value.col,
+                                                          value.styling,
+                                                      )
+                                                    : value?.type == 'select'
+                                                      ? select(
+                                                            value.label,
+                                                            value.col,
+                                                            value.data,
+                                                            value.styling,
+                                                        )
+                                                      : date(
+                                                            value.label,
+                                                            value.col,
+                                                            value.styling,
+                                                        )}
+                                            </React.Fragment>
+                                        );
+                                    })}
+
+                                    <div className="col-md-2">
+                                        <div className="d-flex gap-2">
+                                            <button className="btn btn-primary flex-fill">
+                                                <Search
+                                                    className="me-2"
+                                                    size={18}
+                                                />
+                                                Filter
+                                            </button>
+                                            <button className="btn btn-outline-secondary">
+                                                <RefreshCcw size={18} />
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    )}
+
                     <div className="table-responsive">
                         <table className="table-hover mb-0 table align-middle">
                             <thead className="table-light">

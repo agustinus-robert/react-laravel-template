@@ -29,6 +29,14 @@ export interface ExcelExtra {
     export: boolean;
 }
 
+export interface SearchCol {
+    col: string;
+    label: string;
+    type: string;
+    data?: Record<string, string | number>;
+    styling: string;
+}
+
 export interface Datatable {
     link: Tlink;
     heading: Heading;
@@ -36,4 +44,5 @@ export interface Datatable {
     tbodycol: TbodyCol[];
     footer: FooterTab;
     excelExtra?: ExcelExtra[];
+    search?: SearchCol[];
 }
