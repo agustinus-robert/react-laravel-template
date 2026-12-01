@@ -1,31 +1,37 @@
 import Datatable2 from '@/components/datatablev2/table';
 import { no } from '@blocknote/core/locales';
 
-export default function Index() {
+interface Cities {
+    value: {
+        id: number;
+        province: string;
+        type: string;
+        city_name: string;
+        postal_code: number;
+    };
+}
+
+interface PagePagination {
+    current_page: number;
+    last_page: number;
+    from: number;
+    total: number;
+    next_page: string;
+    before_page: string;
+}
+
+interface GetAll {
+    cities: Cities[];
+    pagination: PagePagination;
+}
+
+export default function Index({ cities, pagination }: GetAll) {
     let header = [
         { key: 'no', value: 'No' },
-        { key: 'name', value: 'Nama' },
-        { key: 'slug', value: 'Slug' },
+        { key: 'city_name', value: 'Nama Kota' },
+        { key: 'province', value: 'Nama Provinsi' },
+        { key: 'type', value: 'Tipe' },
         { key: 'id', value: 'Action' },
-    ];
-
-    let body = [
-        {
-            key: 1,
-            value: {
-                id: 1,
-                name: 'Iphone XR',
-                slug: 'iphone-xr',
-            },
-        },
-        {
-            key: 2,
-            value: {
-                id: 1,
-                name: 'Iphone 11',
-                slug: 'iphone-11',
-            },
-        },
     ];
 
     let excel = [
@@ -43,19 +49,18 @@ export default function Index() {
             styling: 'col-md-4',
         },
         {
-            col: 'slug',
-            label: 'Cari Slug',
+            col: 'province',
+            label: 'Cari Provinsi',
             type: 'text',
             styling: 'col-md-3',
         },
         {
-            col: 'status',
-            label: 'Cari Status',
+            col: 'type',
+            label: 'Cari Tipe',
             type: 'select',
             data: {
-                1: 'pending',
-                2: 'success',
-                3: 'fail',
+                Kabupaten: 'Kabupaten',
+                Kota: 'Kota',
             },
             styling: 'col-md-3',
         },
@@ -66,12 +71,14 @@ export default function Index() {
             link={{ rname: 'dummy.index', param: 1 }}
             heading={{ head: 'Blog' }}
             theadcol={header}
-            tbodycol={body}
+            tbodycol={cities}
             footer={{
-                current_page: 1,
-                last_page: 1,
-                from: 0,
-                total: 0,
+                current_page: pagination.current_page,
+                last_page: pagination.last_page,
+                from: pagination.from,
+                total: pagination.total,
+                next_page: pagination.next_page,
+                before_page: pagination.before_page,
             }}
             excelExtra={excel}
             search={searchCol}
