@@ -101,8 +101,10 @@ export default function Datatable2({
     return (
         <div className="container-fluid py-3">
             <div className="card shadow-sm rounded-3 border-0">
-                <div className="card-header bg-white border-bottom py-3 px-4 d-flex justify-content-between align-items-center">
-                    <h5 className="mb-0 fw-semibold">{heading?.head}</h5>
+                <div className="card-header bg-dark border-bottom py-3 px-4 d-flex justify-content-between align-items-center">
+                    <h5 className="mb-0 fw-semibold text-white">
+                        {heading?.head}
+                    </h5>
 
                     <div className="d-flex align-items-center gap-2">
                         {route().has(link.rname + '.export') &&
@@ -147,7 +149,7 @@ export default function Datatable2({
                 <div className="card-body p-0">
                     {search && search.length > 0 && (
                         <form onSubmit={handleSubmit}>
-                            <div className="rounded-3 bg-light p-3 mb-3 border">
+                            <div className="bg-light p-3 mb-3 border">
                                 <div className="row g-3 align-items-end">
                                     {search?.map(function (value, index) {
                                         return (
@@ -193,14 +195,14 @@ export default function Datatable2({
                         </form>
                     )}
 
-                    <div className="table-responsive">
+                    <div className="table-responsive border">
                         <table className="table-hover mb-0 table align-middle">
                             <thead className="table-light">
                                 <tr>
-                                    {theadcol?.map(function (col) {
+                                    {theadcol?.map(function (col, idx) {
                                         return (
                                             <th
-                                                key={col.key}
+                                                key={idx}
                                                 className="px-4 py-3 text-secondary small fw-semibold text-nowrap"
                                             >
                                                 {col.value}
@@ -214,7 +216,7 @@ export default function Datatable2({
                                 {tbodycol && tbodycol.length > 0 ? (
                                     tbodycol.map(function (row, index) {
                                         return (
-                                            <tr key={row.key}>
+                                            <tr key={index}>
                                                 {theadcol?.map(function (col) {
                                                     return (
                                                         <td
@@ -313,21 +315,23 @@ export default function Datatable2({
                         </small>
 
                         <div className="d-flex align-items-center gap-2">
-                            <button
+                            <Link
+                                href={footer?.before_page ?? '#'}
                                 type="button"
                                 className="btn btn-sm btn-outline-secondary rounded-2"
                                 disabled={!footer || footer.current_page <= 1}
                             >
                                 <i className="bi bi-chevron-left me-1"></i>
                                 Previous
-                            </button>
+                            </Link>
 
                             <span className="small fw-semibold text-secondary px-2">
                                 {footer?.current_page ?? 0} /{' '}
                                 {footer?.last_page ?? 0}
                             </span>
 
-                            <button
+                            <Link
+                                href={footer?.next_page ?? '#'}
                                 type="button"
                                 className="btn btn-sm btn-outline-secondary rounded-2"
                                 disabled={
@@ -337,7 +341,7 @@ export default function Datatable2({
                             >
                                 Next
                                 <i className="bi bi-chevron-right ms-1"></i>
-                            </button>
+                            </Link>
                         </div>
                     </div>
                 </div>

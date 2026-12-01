@@ -13,7 +13,6 @@ export interface TheadCol {
 }
 
 export interface TbodyCol {
-    key: string | number;
     value: Record<string, string | number | boolean | null>;
 }
 
@@ -22,6 +21,8 @@ export interface FooterTab {
     last_page: number;
     from: number | null;
     total: number;
+    next_page: string;
+    before_page: string;
 }
 
 export interface ExcelExtra {
