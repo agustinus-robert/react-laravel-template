@@ -35,6 +35,32 @@ export default function Index() {
         },
     ];
 
+    let searchCol = [
+        {
+            col: 'name',
+            label: 'Cari Nama',
+            type: 'text',
+            styling: 'col-md-4',
+        },
+        {
+            col: 'slug',
+            label: 'Cari Slug',
+            type: 'text',
+            styling: 'col-md-3',
+        },
+        {
+            col: 'status',
+            label: 'Cari Status',
+            type: 'select',
+            data: {
+                1: 'pending',
+                2: 'success',
+                3: 'fail',
+            },
+            styling: 'col-md-3',
+        },
+    ];
+
     return (
         <Datatable2
             link={{ rname: 'dummy.index', param: 1 }}
@@ -48,6 +74,7 @@ export default function Index() {
                 total: 0,
             }}
             excelExtra={excel}
+            search={searchCol}
         />
     );
 }
