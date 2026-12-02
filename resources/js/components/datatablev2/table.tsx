@@ -46,7 +46,7 @@ export default function Datatable2({
                 <label className="form-label small fw-semibold">{label}</label>
                 <select
                     name={attr}
-                    className="form-control"
+                    className="form-select"
                     value={form[attr] ?? ''}
                     onChange={handleChange}
                 >
@@ -91,7 +91,7 @@ export default function Datatable2({
     function handleSubmit(e: FormElement) {
         e.preventDefault();
         getData({
-            routeName: String(link),
+            routeName: String(link.rname),
             data: form,
             setSpinner,
             setErrors,
@@ -178,14 +178,29 @@ export default function Datatable2({
 
                                     <div className="col-md-2">
                                         <div className="d-flex gap-2">
-                                            <button className="btn btn-primary flex-fill">
+                                            <button
+                                                type="submit"
+                                                className="btn btn-primary flex-fill"
+                                            >
                                                 <Search
                                                     className="me-2"
                                                     size={18}
                                                 />
                                                 Filter
                                             </button>
-                                            <button className="btn btn-outline-secondary">
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setForm({});
+                                                    getData({
+                                                        routeName: link.rname,
+                                                        data: {},
+                                                        setSpinner,
+                                                        setErrors,
+                                                    });
+                                                }}
+                                                className="btn btn-outline-secondary"
+                                            >
                                                 <RefreshCcw size={18} />
                                             </button>
                                         </div>
