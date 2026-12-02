@@ -37,4 +37,16 @@ class DummyController extends Controller
     public function create(){
         return Inertia::render('dummy/example1/from');
     }
+
+    public function edit(){
+
+    }
+
+    public function destory(){
+
+    }
+
+    public function bulkDestory(){
+        
+    }
 }

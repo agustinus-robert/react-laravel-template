@@ -69,7 +69,7 @@ export default function Index({ cities, pagination }: GetAll) {
 
     return (
         <Datatable2
-            link={{ rname: 'dummy.index', param: 1 }}
+            link={{ rname: 'dummy', param: 1 }}
             heading={{ head: 'Blog' }}
             theadcol={header}
             tbodycol={cities}
