@@ -268,7 +268,7 @@ export default function Datatable2({
                                     {options?.[0]?.bulkDelete === true && (
                                         <th
                                             className="px-2 py-3 text-center text-nowrap"
-                                            style={{ width: '100px' }}
+                                            style={{ width: '20px' }}
                                         >
                                             <button
                                                 type="button"
