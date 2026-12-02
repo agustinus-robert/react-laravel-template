@@ -25,11 +25,6 @@ export interface FooterTab {
     before_page: string;
 }
 
-export interface ExcelExtra {
-    import: boolean;
-    export: boolean;
-}
-
 export interface SearchCol {
     col: string;
     label: string;
@@ -38,12 +33,18 @@ export interface SearchCol {
     styling: string;
 }
 
+export interface Options {
+    excelImport: boolean;
+    excelExport: boolean;
+    bulkDelete: boolean;
+}
+
 export interface Datatable {
     link: Tlink;
     heading: Heading;
     theadcol: TheadCol[];
     tbodycol: TbodyCol[];
     footer: FooterTab;
-    excelExtra?: ExcelExtra[];
+    options?: Options[];
     search?: SearchCol[];
 }

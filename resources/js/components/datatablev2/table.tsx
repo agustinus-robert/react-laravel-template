@@ -14,7 +14,6 @@ import {
     Search,
     RefreshCcw,
 } from 'lucide-react';
-import { CURRENT_VERSION_ID } from '@blocknote/core';
 
 export default function Datatable2({
     link,
@@ -22,10 +21,11 @@ export default function Datatable2({
     theadcol,
     tbodycol,
     footer,
-    excelExtra,
     search,
+    options,
 }: Datatable) {
     const [form, setForm] = useState<Record<string, string>>({});
+    const [bulkDeletes, setBulkDeletes] = useState<Number[]>([]);
     const [spinner, setSpinner] = useState(false);
     const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -80,6 +80,25 @@ export default function Datatable2({
         );
     }
 
+    function checkbox(label: string, attr: string, col?: string) {
+        return (
+            <div className={col}>
+                {label && (
+                    <label className="form-label small fw-semibold">
+                        {label}
+                    </label>
+                )}
+
+                <input
+                    type="checkbox"
+                    className="form-check"
+                    value={form[attr] ?? ''}
+                    onChange={handleChange}
+                />
+            </div>
+        );
+    }
+
     function date(label: string, attr: string, col?: string) {
         return (
             <div className={col}>
@@ -99,6 +118,11 @@ export default function Datatable2({
         });
     }
 
+    function handleBulkDelete(e: React.MouseEvent<HTMLButtonElement>) {
+        e.preventDefault();
+        console.log(form);
+    }
+
     return (
         <div className="container-fluid py-3">
             <div className="card shadow-sm rounded-3 border-0">
@@ -109,7 +133,7 @@ export default function Datatable2({
 
                     <div className="d-flex align-items-center gap-2">
                         {route().has(link.rname + '.export') &&
-                            excelExtra?.[0]?.export == true && (
+                            options?.[0]?.excelExport == true && (
                                 <Link
                                     href={route(link.rname + '.export')}
                                     className="btn btn-outline-success btn-sm"
@@ -120,7 +144,7 @@ export default function Datatable2({
                             )}
 
                         {route().has(link.rname + '.import') &&
-                            excelExtra?.[0]?.import == true && (
+                            options?.[0]?.excelImport == true && (
                                 <Link
                                     href={route(link.rname + '.import')}
                                     className="btn btn-outline-secondary btn-sm"
@@ -130,9 +154,9 @@ export default function Datatable2({
                                 </Link>
                             )}
 
-                        {((excelExtra?.[0]?.import &&
+                        {((options?.[0]?.excelImport &&
                             route().has(link.rname + '.import')) ||
-                            (excelExtra?.[0]?.export &&
+                            (options?.[0]?.excelExport &&
                                 route().has(link.rname + '.export'))) && (
                             <div className="vr mx-2"></div>
                         )}
@@ -215,6 +239,25 @@ export default function Datatable2({
                         <table className="table-hover mb-0 table align-middle">
                             <thead className="table-light">
                                 <tr>
+                                    {options?.[0]?.bulkDelete === true && (
+                                        <th
+                                            className="px-2 py-3 text-center text-nowrap"
+                                            style={{ width: '100px' }}
+                                        >
+                                            <button
+                                                type="button"
+                                                className="btn btn-danger btn-sm"
+                                                onClick={handleBulkDelete}
+                                            >
+                                                <Trash
+                                                    size={16}
+                                                    className="me-1"
+                                                />
+                                                Hapus
+                                            </button>
+                                        </th>
+                                    )}
+
                                     {theadcol?.map(function (col, idx) {
                                         return (
                                             <th
@@ -233,6 +276,22 @@ export default function Datatable2({
                                     tbodycol.map(function (row, index) {
                                         return (
                                             <tr key={index}>
+                                                {options?.[0]?.bulkDelete ===
+                                                    true && (
+                                                    <td className="text-center align-middle">
+                                                        <div className="d-flex justify-content-center align-items-center">
+                                                            {checkbox(
+                                                                '',
+                                                                String(
+                                                                    row.value
+                                                                        .id,
+                                                                ),
+                                                                '',
+                                                            )}
+                                                        </div>
+                                                    </td>
+                                                )}
+
                                                 {theadcol?.map(function (col) {
                                                     return (
                                                         <td
