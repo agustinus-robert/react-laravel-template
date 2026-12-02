@@ -37,6 +37,7 @@ export interface Options {
     excelImport: boolean;
     excelExport: boolean;
     bulkDelete: boolean;
+    inputRanged: boolean;
 }
 
 export interface Datatable {

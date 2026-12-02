@@ -64,6 +64,7 @@ export default function Index({ cities, pagination }: GetAll) {
             bulkDelete: true,
             excelExport: false,
             excelImport: false,
+            inputRanged: true,
         },
     ];
 

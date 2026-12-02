@@ -84,6 +84,7 @@ export default function Datatable2({
                     type="text"
                     className="form-control"
                     placeholder="Cari nama atau slug..."
+                    name={attr}
                     value={form[attr] ?? ''}
                     onChange={handleChange}
                 />
@@ -114,19 +115,26 @@ export default function Datatable2({
         return (
             <div className={col}>
                 <label className="form-label small fw-semibold">{label}</label>
-                <input type="date" value={form[attr]} />
+                <input
+                    className="form-control"
+                    type="date"
+                    name={attr}
+                    value={form[attr]}
+                    onChange={handleChange}
+                />
             </div>
         );
     }
 
     function handleSubmit(e: FormElement) {
         e.preventDefault();
-        getData({
-            routeName: `${String(link.rname)}.index`,
-            data: form,
-            setSpinner,
-            setErrors,
-        });
+        console.log(form);
+        // getData({
+        //     routeName: `${String(link.rname)}.index`,
+        //     data: form,
+        //     setSpinner,
+        //     setErrors,
+        // });
     }
 
     function handleBulkDelete(e: React.MouseEvent<HTMLButtonElement>) {
@@ -202,6 +210,21 @@ export default function Datatable2({
                         <form onSubmit={handleSubmit}>
                             <div className="bg-light p-3 mb-3 border">
                                 <div className="row g-3 align-items-end">
+                                    {options &&
+                                        options[0].inputRanged == true && (
+                                            <React.Fragment>
+                                                {date(
+                                                    'Tanggal Awal',
+                                                    'start_date',
+                                                    'col-md-6',
+                                                )}
+                                                {date(
+                                                    'Tanggal Akhir',
+                                                    'end_date',
+                                                    'col-md-6',
+                                                )}
+                                            </React.Fragment>
+                                        )}
                                     {search?.map(function (value, index) {
                                         return (
                                             <React.Fragment key={index}>
