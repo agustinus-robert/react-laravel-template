@@ -27,6 +27,6 @@ export interface EditData {
 
 export interface DeleteData {
     routeName: string;
-    params: Record<string, string | number>;
+    params: Record<string, string | number | number[]>;
     setSpinner: (value: boolean) => void;
 }

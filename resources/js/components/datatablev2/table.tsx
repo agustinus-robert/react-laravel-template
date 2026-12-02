@@ -3,7 +3,8 @@ import type { Datatable } from './types';
 import { Link } from '@inertiajs/react';
 import { route } from 'ziggy-js';
 import type { ChangeEvent, FormElement } from '@/lib/types/form';
-import { getData } from '@/lib/ajax';
+import { getData, deleteData } from '@/lib/ajax';
+import { toast } from 'sonner';
 
 import {
     Pencil,
@@ -25,7 +26,7 @@ export default function Datatable2({
     options,
 }: Datatable) {
     const [form, setForm] = useState<Record<string, string>>({});
-    const [bulkDeletes, setBulkDeletes] = useState<Number[]>([]);
+    const [bulkDeletes, setBulkDeletes] = useState<number[]>([]);
     const [spinner, setSpinner] = useState(false);
     const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -34,6 +35,16 @@ export default function Datatable2({
             ...form,
             [e.target.name]: e.target.value,
         });
+    }
+
+    function handleBulkDeletion(e: ChangeEvent) {
+        const id = Number(e.target.value);
+
+        setBulkDeletes((prev) =>
+            (e.target as HTMLInputElement).checked
+                ? [...prev, id]
+                : prev.filter((value) => value !== id),
+        );
     }
 
     function select(
@@ -80,7 +91,7 @@ export default function Datatable2({
         );
     }
 
-    function checkbox(label: string, attr: string, col?: string) {
+    function checkbox(label: string, attr: number, col?: string) {
         return (
             <div className={col}>
                 {label && (
@@ -92,8 +103,8 @@ export default function Datatable2({
                 <input
                     type="checkbox"
                     className="form-check"
-                    value={form[attr] ?? ''}
-                    onChange={handleChange}
+                    value={attr ?? 0}
+                    onChange={handleBulkDeletion}
                 />
             </div>
         );
@@ -111,7 +122,7 @@ export default function Datatable2({
     function handleSubmit(e: FormElement) {
         e.preventDefault();
         getData({
-            routeName: String(link.rname),
+            routeName: `${String(link.rname)}.index`,
             data: form,
             setSpinner,
             setErrors,
@@ -120,7 +131,22 @@ export default function Datatable2({
 
     function handleBulkDelete(e: React.MouseEvent<HTMLButtonElement>) {
         e.preventDefault();
-        console.log(form);
+        if (bulkDeletes.length == 0) {
+            toast.error('Harap pilih data yang akan dihapus');
+            return;
+        } else {
+            if (
+                confirm(
+                    'apakah anda yakin inigin menghapus data yang terpilih?',
+                )
+            ) {
+                deleteData({
+                    routeName: `${String(link.rname)}.bulk-destroy`,
+                    params: { ids: bulkDeletes },
+                    setSpinner,
+                });
+            }
+        }
     }
 
     return (
@@ -162,7 +188,7 @@ export default function Datatable2({
                         )}
 
                         <Link
-                            href={route(link.rname)}
+                            href={route(`${link.rname}.create`)}
                             className="btn btn-primary btn-sm"
                         >
                             <Plus size={16} className="me-2" />
@@ -218,7 +244,7 @@ export default function Datatable2({
                                                 onClick={() => {
                                                     setForm({});
                                                     getData({
-                                                        routeName: link.rname,
+                                                        routeName: `${link.rname}.index`,
                                                         data: {},
                                                         setSpinner,
                                                         setErrors,
@@ -249,11 +275,7 @@ export default function Datatable2({
                                                 className="btn btn-danger btn-sm"
                                                 onClick={handleBulkDelete}
                                             >
-                                                <Trash
-                                                    size={16}
-                                                    className="me-1"
-                                                />
-                                                Hapus
+                                                <Trash size={16} />
                                             </button>
                                         </th>
                                     )}
@@ -282,7 +304,8 @@ export default function Datatable2({
                                                         <div className="d-flex justify-content-center align-items-center">
                                                             {checkbox(
                                                                 '',
-                                                                String(
+
+                                                                Number(
                                                                     row.value
                                                                         .id,
                                                                 ),
@@ -304,7 +327,7 @@ export default function Datatable2({
                                                                     <Link
                                                                         className="btn btn-outline-warning btn-sm"
                                                                         href={route(
-                                                                            link.rname,
+                                                                            `${link.rname}.edit`,
                                                                             Number(
                                                                                 row
                                                                                     .value
@@ -324,7 +347,7 @@ export default function Datatable2({
                                                                     <Link
                                                                         className="btn btn-outline-danger btn-sm"
                                                                         href={route(
-                                                                            link.rname,
+                                                                            `${link.rname}.destroy`,
                                                                             Number(
                                                                                 row
                                                                                     .value
