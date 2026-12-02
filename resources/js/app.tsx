@@ -96,7 +96,7 @@ createInertiaApp({
         return (
             <TooltipProvider>
                 {app}
-                <Toaster />
+                <Toaster position="top-right" richColors />
             </TooltipProvider>
         );
     },
