@@ -43,10 +43,14 @@ class DummyController extends Controller
     }
 
     public function destory(){
-
+        return redirect()
+            ->route('dummy.index')
+            ->with('success', 'Data berhasil ditambahkan');
     }
 
     public function bulkDestory(){
-        
+        return redirect()
+            ->route('dummy.index')
+            ->with('success', 'Data berhasil ditambahkan');
     }
 }
