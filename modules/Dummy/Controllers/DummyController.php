@@ -10,7 +10,7 @@ class DummyController extends Controller
 {
     public function index(){
         $dummyCity = Dummy::paginate(10);
-
+        
         return Inertia::render('dummy/example1/index', [
             'cities' => $dummyCity->getCollection()->map(function ($city) {
                 return [

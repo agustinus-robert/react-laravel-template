@@ -14,6 +14,7 @@ import {
     Search,
     RefreshCcw,
 } from 'lucide-react';
+import { CURRENT_VERSION_ID } from '@blocknote/core';
 
 export default function Datatable2({
     link,
@@ -287,8 +288,14 @@ export default function Datatable2({
                                                                 row.value[
                                                                     col.key
                                                                 ]
-                                                            ) : (
+                                                            ) : footer.current_page ===
+                                                              1 ? (
                                                                 index + 1
+                                                            ) : (
+                                                                10 *
+                                                                    footer.current_page +
+                                                                (index - 10) +
+                                                                1
                                                             )}
                                                         </td>
                                                     );
