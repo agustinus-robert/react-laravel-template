@@ -34,13 +34,6 @@ export default function Index({ cities, pagination }: GetAll) {
         { key: 'id', value: 'Action' },
     ];
 
-    let excel = [
-        {
-            export: true,
-            import: true,
-        },
-    ];
-
     let searchCol = [
         {
             col: 'name',
@@ -66,6 +59,14 @@ export default function Index({ cities, pagination }: GetAll) {
         },
     ];
 
+    let options = [
+        {
+            bulkDelete: true,
+            excelExport: false,
+            excelImport: false,
+        },
+    ];
+
     return (
         <Datatable2
             link={{ rname: 'dummy.index', param: 1 }}
@@ -80,8 +81,8 @@ export default function Index({ cities, pagination }: GetAll) {
                 next_page: pagination.next_page,
                 before_page: pagination.before_page,
             }}
-            excelExtra={excel}
             search={searchCol}
+            options={options}
         />
     );
 }
