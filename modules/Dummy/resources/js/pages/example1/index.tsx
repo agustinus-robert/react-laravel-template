@@ -65,6 +65,7 @@ export default function Index({ cities, pagination }: GetAll) {
             excelExport: false,
             excelImport: false,
             inputRanged: true,
+            formModal: false,
         },
     ];
 
@@ -84,6 +85,7 @@ export default function Index({ cities, pagination }: GetAll) {
             }}
             search={searchCol}
             options={options}
+            // formModal={<DummyForm />}
         />
     );
 }

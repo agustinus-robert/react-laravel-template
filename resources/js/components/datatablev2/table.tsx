@@ -24,6 +24,7 @@ export default function Datatable2({
     footer,
     search,
     options,
+    formModal,
 }: Datatable) {
     const [form, setForm] = useState<Record<string, string>>({});
     const [bulkDeletes, setBulkDeletes] = useState<number[]>([]);
@@ -159,10 +160,40 @@ export default function Datatable2({
 
     return (
         <div className="container-fluid py-3">
+            <div
+                className="modal fade"
+                id="exampleModal"
+                tabIndex={-1}
+                aria-labelledby="exampleModalLabel"
+                aria-hidden="true"
+            >
+                <div className="modal-dialog modal-dialog-centered">
+                    <div className="modal-content shadow border-0">
+                        <div className="modal-header">
+                            <h5
+                                className="modal-title fw-semibold"
+                                id="exampleModalLabel"
+                            >
+                                {heading.head} Form
+                            </h5>
+
+                            <button
+                                type="button"
+                                className="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Close"
+                            />
+                        </div>
+
+                        <div className="modal-body p-4">{formModal}</div>
+                    </div>
+                </div>
+            </div>
+
             <div className="card shadow-sm rounded-3 border-0">
                 <div className="card-header bg-dark border-bottom py-3 px-4 d-flex justify-content-between align-items-center">
                     <h5 className="mb-0 fw-semibold text-white">
-                        {heading?.head}
+                        Daftar {heading?.head}
                     </h5>
 
                     <div className="d-flex align-items-center gap-2">
@@ -195,13 +226,25 @@ export default function Datatable2({
                             <div className="vr mx-2"></div>
                         )}
 
-                        <Link
-                            href={route(`${link.rname}.create`)}
-                            className="btn btn-primary btn-sm"
-                        >
-                            <Plus size={16} className="me-2" />
-                            Tambah
-                        </Link>
+                        {options?.[0]?.formModal === true ? (
+                            <button
+                                type="button"
+                                data-bs-toggle="modal"
+                                data-bs-target="#exampleModal"
+                                className="btn btn-primary btn-sm"
+                            >
+                                <Plus size={16} className="me-2" />
+                                Tambah
+                            </button>
+                        ) : (
+                            <Link
+                                href={route(`${link.rname}.create`)}
+                                className="btn btn-primary btn-sm"
+                            >
+                                <Plus size={16} className="me-2" />
+                                Tambah
+                            </Link>
+                        )}
                     </div>
                 </div>
 

@@ -1,3 +1,5 @@
+import React from 'react';
+
 export interface Tlink {
     rname: string;
 }
@@ -37,6 +39,7 @@ export interface Options {
     excelExport: boolean;
     bulkDelete: boolean;
     inputRanged: boolean;
+    formModal: boolean;
 }
 
 export interface Datatable {
@@ -47,4 +50,5 @@ export interface Datatable {
     footer: FooterTab;
     options?: Options[];
     search?: SearchCol[];
+    formModal?: React.ReactNode;
 }
