@@ -169,7 +169,7 @@ export default function Datatable2({
             >
                 <div className="modal-dialog modal-dialog-centered">
                     <div className="modal-content shadow border-0">
-                        <div className="modal-header">
+                        <div className="modal-header bg-dark text-white">
                             <h5
                                 className="modal-title fw-semibold"
                                 id="exampleModalLabel"
@@ -179,7 +179,7 @@ export default function Datatable2({
 
                             <button
                                 type="button"
-                                className="btn-close"
+                                className="btn-close bg-white text-white"
                                 data-bs-dismiss="modal"
                                 aria-label="Close"
                             />
