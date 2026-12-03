@@ -42,7 +42,7 @@ class DummyController extends Controller
 
     }
 
-    public function destory(){
+    public function destroy(){
         return redirect()
             ->route('dummy.index')
             ->with('success', 'Data berhasil ditambahkan');

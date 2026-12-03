@@ -1,6 +1,5 @@
 export interface Tlink {
     rname: string;
-    param: number;
 }
 
 export interface Heading {
