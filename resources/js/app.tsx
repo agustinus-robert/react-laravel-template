@@ -6,7 +6,7 @@ import 'leaflet/dist/leaflet.css';
 
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
-
+import BoostrapScript from './BootstrapScript';
 import { initializeTheme } from '@/hooks/use-appearance';
 
 import AppLayout from '@/layouts/app-layout';
@@ -100,6 +100,8 @@ createInertiaApp({
     withApp(app) {
         return (
             <TooltipProvider>
+                {theme === 'bootstrap' && <BoostrapScript />}
+
                 {app}
                 <Toaster position="top-right" richColors />
             </TooltipProvider>
