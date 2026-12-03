@@ -3,6 +3,7 @@
 namespace Modules\Dummy\Controllers;
 
 use Illuminate\Routing\Controller;
+use Modules\Dummy\Events\ProvinceEvent;
 use Modules\Dummy\Models\Dummy;
 use Inertia\Inertia;
 
@@ -38,6 +39,19 @@ class DummyController extends Controller
         return Inertia::render('dummy/example1/from');
     }
 
+    public function store()
+    {
+        event(new ProvinceEvent(
+            'created',
+            [
+                'key' => 'coba',
+            ]
+        ));
+
+        return response()->json([
+            'success' => true,
+        ]);
+    }
     public function edit(){
 
     }
