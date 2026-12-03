@@ -11,6 +11,7 @@ export interface Heading {
 export interface TheadCol {
     key: string | number;
     value: any;
+    render?: (row: Record<string, any>) => React.ReactNode;
 }
 
 export interface TbodyCol {

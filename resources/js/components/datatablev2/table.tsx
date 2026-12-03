@@ -433,9 +433,15 @@ export default function Datatable2({
                                                             ) : String(
                                                                   col.key,
                                                               ) !== 'no' ? (
-                                                                row.value[
-                                                                    col.key
-                                                                ]
+                                                                col.render ? (
+                                                                    col.render(
+                                                                        row.value,
+                                                                    )
+                                                                ) : (
+                                                                    row.value[
+                                                                        col.key
+                                                                    ]
+                                                                )
                                                             ) : footer.current_page ===
                                                               1 ? (
                                                                 index + 1

@@ -28,7 +28,13 @@ interface GetAll {
 export default function Index({ cities, pagination }: GetAll) {
     let header = [
         { key: 'no', value: 'No' },
-        { key: 'city_name', value: 'Nama Kota' },
+        {
+            key: 'city_name',
+            value: 'Nama Kota',
+            render: (row: Record<string, any>) => (
+                <span className="bg-primary text-white">{row.city_name}</span>
+            ),
+        },
         { key: 'province', value: 'Nama Provinsi' },
         { key: 'type', value: 'Tipe' },
         { key: 'id', value: 'Action' },
