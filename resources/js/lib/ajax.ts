@@ -54,21 +54,29 @@ export function getData({ routeName, data, setSpinner, setErrors }: GetData) {
 export function editData({
     routeName,
     params,
+    only,
     setSpinner,
     setErrors,
 }: EditData) {
-    router.get(route(routeName, params), undefined, {
-        ...ajaxCallbacks(),
-        onStart: () => {
-            setSpinner(true);
+    router.get(
+        route(routeName, params),
+        {},
+        {
+            only,
+            preserveState: true,
+            preserveScroll: true,
+            ...ajaxCallbacks(),
+            onStart: () => {
+                setSpinner(true);
+            },
+            onError: (errors) => {
+                setErrors(errors);
+            },
+            onFinish: () => {
+                setSpinner(false);
+            },
         },
-        onError: (errors) => {
-            setErrors(errors);
-        },
-        onFinish: () => {
-            setSpinner(false);
-        },
-    });
+    );
 }
 
 export function deleteData({ routeName, params, setSpinner }: DeleteData) {

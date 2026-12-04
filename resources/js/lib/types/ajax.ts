@@ -21,6 +21,7 @@ export interface GetData {
 export interface EditData {
     routeName: string;
     params: Record<string, string | number>;
+    only?: string[];
     setSpinner: (value: boolean) => void;
     setErrors: (errors: Record<string, string>) => void;
 }

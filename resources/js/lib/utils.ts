@@ -34,3 +34,7 @@ export function generateSlug(name: string) {
         .replace(/[^a-z0-9\s-]/g, '')
         .replace(/[\s-]+/g, '-');
 }
+
+export function generateCode() {
+    return Math.random().toString(36).substring(2, 8).toUpperCase();
+}

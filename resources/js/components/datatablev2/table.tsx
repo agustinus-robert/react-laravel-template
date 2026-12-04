@@ -4,6 +4,7 @@ import { Link } from '@inertiajs/react';
 import { route } from 'ziggy-js';
 import type { ChangeEvent, FormElement } from '@/lib/types/form';
 import { getData, deleteData } from '@/lib/ajax';
+import { router } from '@inertiajs/react';
 import { toast } from 'sonner';
 
 import {
@@ -46,6 +47,16 @@ export default function Datatable2({
                 ? [...prev, id]
                 : prev.filter((value) => value !== id),
         );
+    }
+
+    function deleteOne(id: number) {
+        if (confirm('Apakah anda yakin ingin menghapus data ini?')) {
+            deleteData({
+                routeName: 'master.brand.destroy',
+                params: { id: id },
+                setSpinner,
+            });
+        }
     }
 
     function select(
@@ -178,6 +189,15 @@ export default function Datatable2({
                             </h5>
 
                             <button
+                                onClick={() => {
+                                    router.get(
+                                        route('master.brand.index'),
+                                        {},
+                                        {
+                                            preserveState: true,
+                                        },
+                                    );
+                                }}
                                 type="button"
                                 className="btn-close bg-white text-white"
                                 data-bs-dismiss="modal"
@@ -228,6 +248,15 @@ export default function Datatable2({
 
                         {options?.[0]?.formModal === true ? (
                             <button
+                                onClick={() => {
+                                    router.get(
+                                        route(`${link.rname}.index`),
+                                        {},
+                                        {
+                                            preserveState: true,
+                                        },
+                                    );
+                                }}
                                 type="button"
                                 data-bs-toggle="modal"
                                 data-bs-target="#exampleModal"
@@ -390,36 +419,66 @@ export default function Datatable2({
                                                             {String(col.key) ===
                                                             'id' ? (
                                                                 <div className="d-flex gap-2">
-                                                                    <Link
-                                                                        className="btn btn-outline-warning btn-sm"
-                                                                        href={route(
-                                                                            `${link.rname}.edit`,
-                                                                            Number(
-                                                                                row
-                                                                                    .value
-                                                                                    .id,
-                                                                            ),
-                                                                        )}
-                                                                    >
-                                                                        <Pencil
-                                                                            className="me-2"
-                                                                            size={
-                                                                                18
+                                                                    {options?.[0]
+                                                                        ?.formModal ===
+                                                                    true ? (
+                                                                        <Link
+                                                                            className="btn btn-outline-warning btn-sm"
+                                                                            href={route(
+                                                                                `${link.rname}.edit`,
+                                                                                Number(
+                                                                                    row
+                                                                                        .value
+                                                                                        .id,
+                                                                                ),
+                                                                            )}
+                                                                            only={
+                                                                                link.only
                                                                             }
-                                                                        />
-                                                                        Edit
-                                                                    </Link>
+                                                                            preserveState
+                                                                            preserveScroll
+                                                                        >
+                                                                            <Pencil
+                                                                                className="me-2"
+                                                                                size={
+                                                                                    18
+                                                                                }
+                                                                            />
+                                                                            Edit
+                                                                        </Link>
+                                                                    ) : (
+                                                                        <Link
+                                                                            className="btn btn-outline-warning btn-sm"
+                                                                            href={route(
+                                                                                `${link.rname}.edit`,
+                                                                                Number(
+                                                                                    row
+                                                                                        .value
+                                                                                        .id,
+                                                                                ),
+                                                                            )}
+                                                                        >
+                                                                            <Pencil
+                                                                                className="me-2"
+                                                                                size={
+                                                                                    18
+                                                                                }
+                                                                            />
+                                                                            Edit
+                                                                        </Link>
+                                                                    )}
 
-                                                                    <Link
+                                                                    <button
+                                                                        onClick={() =>
+                                                                            deleteOne(
+                                                                                Number(
+                                                                                    row
+                                                                                        .value
+                                                                                        .id,
+                                                                                ),
+                                                                            )
+                                                                        }
                                                                         className="btn btn-outline-danger btn-sm"
-                                                                        href={route(
-                                                                            `${link.rname}.destroy`,
-                                                                            Number(
-                                                                                row
-                                                                                    .value
-                                                                                    .id,
-                                                                            ),
-                                                                        )}
                                                                     >
                                                                         <Trash
                                                                             className="me-2"
@@ -428,20 +487,14 @@ export default function Datatable2({
                                                                             }
                                                                         />
                                                                         Delete
-                                                                    </Link>
+                                                                    </button>
                                                                 </div>
                                                             ) : String(
                                                                   col.key,
                                                               ) !== 'no' ? (
-                                                                col.render ? (
-                                                                    col.render(
-                                                                        row.value,
-                                                                    )
-                                                                ) : (
-                                                                    row.value[
-                                                                        col.key
-                                                                    ]
-                                                                )
+                                                                row.value[
+                                                                    col.key
+                                                                ]
                                                             ) : footer.current_page ===
                                                               1 ? (
                                                                 index + 1
