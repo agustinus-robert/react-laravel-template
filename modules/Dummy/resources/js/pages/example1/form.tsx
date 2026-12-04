@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { upsertData } from '@/lib/ajax';
 import type { ChangeEvent, FormElement } from '@/lib/types/form';
+import { setFormReset } from '@/lib/ajax-callbacks';
 
 export default function TestForm() {
     const [spinner, setSpinner] = useState(false);
@@ -13,6 +14,17 @@ export default function TestForm() {
         phone: '',
         address: '',
     });
+
+    // useEffect(() => {
+    //     setFormReset(() => {
+    //         setForm({});
+    //         setErrors({});
+    //     });
+
+    //     return () => {
+    //         setFormReset(null);
+    //     };
+    // }, []);
 
     function handleSubmit(e: FormElement) {
         e.preventDefault();
