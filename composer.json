@@ -44,7 +44,10 @@
             "Modules\\": "modules/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
-        }
+        },
+        "files": [
+            "app/Helpers/ValidationHelper.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
