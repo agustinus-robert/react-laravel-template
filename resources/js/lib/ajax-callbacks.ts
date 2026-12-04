@@ -1,4 +1,5 @@
 import { toast } from 'sonner';
+import { Modal } from 'bootstrap';
 
 interface Flash {
     success?: string;
@@ -12,6 +13,14 @@ export function ajaxCallbacks() {
 
             if (flash.success) {
                 toast.success(flash.success);
+
+                const modalElement = document.getElementById('exampleModal');
+
+                if (modalElement) {
+                    const modal = Modal.getInstance(modalElement);
+
+                    modal?.hide();
+                }
             }
 
             if (flash.error) {
