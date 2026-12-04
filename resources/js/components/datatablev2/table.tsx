@@ -460,7 +460,15 @@ export default function Datatable2({
                                 ) : (
                                     <tr>
                                         <td
-                                            colSpan={theadcol?.length || 1}
+                                            colSpan={
+                                                options?.[0]?.bulkDelete == true
+                                                    ? theadcol?.length + 1
+                                                    : options?.[0]
+                                                            ?.bulkDelete ==
+                                                        false
+                                                      ? theadcol?.length
+                                                      : 1
+                                            }
                                             className="py-5 text-center"
                                         >
                                             <div className="text-muted">
