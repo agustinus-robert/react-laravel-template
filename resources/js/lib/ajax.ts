@@ -16,6 +16,7 @@ export function upsertData({
         method,
         data,
         forceFormData: true,
+        preserveState: true,
         ...ajaxCallbacks(),
         onStart: () => {
             setSpinner(true);
