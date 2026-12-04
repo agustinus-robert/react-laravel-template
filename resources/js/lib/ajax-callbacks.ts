@@ -6,13 +6,21 @@ interface Flash {
     error?: string;
 }
 
+let resetForm: (() => void) | null = null;
+
+export function setFormReset(callback: (() => void) | null) {
+    resetForm = callback;
+}
+
 export function ajaxCallbacks() {
     return {
         onSuccess: (page: any) => {
-            const flash = page.props.flash as Flash;
+            const flash = (page.props.flash ?? {}) as Flash;
 
             if (flash.success) {
                 toast.success(flash.success);
+
+                resetForm?.();
 
                 const modalElement = document.getElementById('exampleModal');
 
