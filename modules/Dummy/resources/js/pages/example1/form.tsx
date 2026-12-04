@@ -7,24 +7,24 @@ export default function TestForm() {
     const [spinner, setSpinner] = useState(false);
     const [progress, setProgress] = useState(0);
     const [errors, setErrors] = useState<Record<string, string>>({});
+    const [form, setForm] = useState<Record<string, string>>({});
 
-    const [form, setForm] = useState({
-        name: '',
-        email: '',
-        phone: '',
-        address: '',
-    });
+    // {
+    //     name: '',
+    //     email: '',
+    //     phone: '',
+    //     address: '',
+    // }
+    useEffect(() => {
+        setFormReset(() => {
+            setForm({});
+            setErrors({});
+        });
 
-    // useEffect(() => {
-    //     setFormReset(() => {
-    //         setForm({});
-    //         setErrors({});
-    //     });
-
-    //     return () => {
-    //         setFormReset(null);
-    //     };
-    // }, []);
+        return () => {
+            setFormReset(null);
+        };
+    }, []);
 
     function handleSubmit(e: FormElement) {
         e.preventDefault();
