@@ -33,6 +33,11 @@ class HandleInertiaRequests extends Middleware
                 'user' => $user,
             ],
 
+            'flash' => [
+                'success' => fn () => $request->session()->get('success'),
+                'error' => fn () => $request->session()->get('error'),
+            ],
+
             'isAdmin' => $user
                 ? $user->roles()->where('slug', 'admin')->exists()
                 : false,
