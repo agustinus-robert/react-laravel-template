@@ -76,6 +76,18 @@ Jalankan perintah berikut:
 docker compose up -d --build
 ```
 
+Pantau setelah build sampai vite & app jalan
+
+```bash
+docker compose logs -f app
+```
+
+Setelah muncul informasi "server running" lalu akses:
+
+```bash
+http://localhost:8000
+```
+
 Docker akan menjalankan seluruh service aplikasi secara otomatis.
 
 Container aplikasi akan menjalankan:
