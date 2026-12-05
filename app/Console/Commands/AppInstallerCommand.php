@@ -13,6 +13,15 @@ class AppInstallerCommand extends Command
 
     public function handle(): int
     {
+
+        $this->info('Generating application key...');
+
+        if ($this->call('key:generate', [
+            '--force' => true,
+        ]) !== self::SUCCESS) {
+            return self::FAILURE;
+        }
+        
         /*
         |--------------------------------------------------------------------------
         | 1. Wipe Database
