@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import type { Datatable } from './types';
 import { Link } from '@inertiajs/react';
 import { route } from 'ziggy-js';
@@ -31,6 +31,40 @@ export default function Datatable2({
     const [bulkDeletes, setBulkDeletes] = useState<number[]>([]);
     const [spinner, setSpinner] = useState(false);
     const [errors, setErrors] = useState<Record<string, string>>({});
+
+    useEffect(() => {
+        const modalElement = document.getElementById('dynamicModal');
+
+        if (!modalElement) return;
+
+        function handleModalHidden() {
+            const params = new URLSearchParams(window.location.search);
+
+            if (params.has('modal')) {
+                params.delete('modal');
+                params.delete('id');
+
+                router.get(
+                    route(`${link.rname}.index`),
+                    Object.fromEntries(params.entries()),
+                    {
+                        preserveState: true,
+                        preserveScroll: true,
+                        replace: true,
+                    },
+                );
+            }
+        }
+
+        modalElement.addEventListener('hidden.bs.modal', handleModalHidden);
+
+        return () => {
+            modalElement.removeEventListener(
+                'hidden.bs.modal',
+                handleModalHidden,
+            );
+        };
+    }, [link.rname]);
 
     function handleChange(e: ChangeEvent) {
         setForm({
@@ -88,14 +122,19 @@ export default function Datatable2({
         );
     }
 
-    function inputer(label: string, attr: string, col?: string) {
+    function inputer(
+        label: string,
+        attr: string,
+        col?: string,
+        placeholder?: string,
+    ) {
         return (
             <div className={col}>
                 <label className="form-label small fw-semibold">{label}</label>
                 <input
                     type="text"
                     className="form-control"
-                    placeholder="Cari nama atau slug..."
+                    placeholder={placeholder}
                     name={attr}
                     value={form[attr] ?? ''}
                     onChange={handleChange}
@@ -173,9 +212,9 @@ export default function Datatable2({
         <div className="container-fluid py-3">
             <div
                 className="modal fade"
-                id="exampleModal"
+                id="dynamicModal"
                 tabIndex={-1}
-                aria-labelledby="exampleModalLabel"
+                aria-labelledby="dynamicModalLabel"
                 aria-hidden="true"
             >
                 <div className="modal-dialog modal-dialog-centered">
@@ -183,7 +222,7 @@ export default function Datatable2({
                         <div className="modal-header bg-dark text-white">
                             <h5
                                 className="modal-title fw-semibold"
-                                id="exampleModalLabel"
+                                id="dynamicModalLabel"
                             >
                                 {heading.head} Form
                             </h5>
@@ -250,8 +289,9 @@ export default function Datatable2({
                             <button
                                 onClick={() => {
                                     router.get(
-                                        route(`${link.rname}.index`),
-                                        {},
+                                        route(`${link.rname}.index`) +
+                                            window.location.search,
+                                        { modal: 'create' },
                                         {
                                             preserveState: true,
                                         },
@@ -259,7 +299,7 @@ export default function Datatable2({
                                 }}
                                 type="button"
                                 data-bs-toggle="modal"
-                                data-bs-target="#exampleModal"
+                                data-bs-target="#dynamicModal"
                                 className="btn btn-primary btn-sm"
                             >
                                 <Plus size={16} className="me-2" />
@@ -305,6 +345,7 @@ export default function Datatable2({
                                                           value.label,
                                                           value.col,
                                                           value.styling,
+                                                          'Cari Nama',
                                                       )
                                                     : value?.type == 'select'
                                                       ? select(
@@ -422,21 +463,49 @@ export default function Datatable2({
                                                                     {options?.[0]
                                                                         ?.formModal ===
                                                                     true ? (
-                                                                        <Link
+                                                                        <button
+                                                                            type="button"
+                                                                            data-bs-toggle="modal"
+                                                                            data-bs-target="#dynamicModal"
                                                                             className="btn btn-outline-warning btn-sm"
-                                                                            href={route(
-                                                                                `${link.rname}.edit`,
-                                                                                Number(
-                                                                                    row
-                                                                                        .value
-                                                                                        .id,
-                                                                                ),
-                                                                            )}
-                                                                            only={
-                                                                                link.only
-                                                                            }
-                                                                            preserveState
-                                                                            preserveScroll
+                                                                            onClick={() => {
+                                                                                const params =
+                                                                                    new URLSearchParams(
+                                                                                        window
+                                                                                            .location
+                                                                                            .search,
+                                                                                    );
+
+                                                                                params.delete(
+                                                                                    'modal',
+                                                                                );
+                                                                                params.set(
+                                                                                    'modal',
+                                                                                    'edit',
+                                                                                );
+                                                                                params.set(
+                                                                                    'id',
+                                                                                    String(
+                                                                                        row
+                                                                                            .value
+                                                                                            .id,
+                                                                                    ),
+                                                                                );
+
+                                                                                router.get(
+                                                                                    route(
+                                                                                        `${link.rname}.index`,
+                                                                                    ),
+                                                                                    Object.fromEntries(
+                                                                                        params.entries(),
+                                                                                    ),
+                                                                                    {
+                                                                                        only: link.only,
+                                                                                        preserveState: true,
+                                                                                        preserveScroll: true,
+                                                                                    },
+                                                                                );
+                                                                            }}
                                                                         >
                                                                             <Pencil
                                                                                 className="me-2"
@@ -445,7 +514,7 @@ export default function Datatable2({
                                                                                 }
                                                                             />
                                                                             Edit
-                                                                        </Link>
+                                                                        </button>
                                                                     ) : (
                                                                         <Link
                                                                             className="btn btn-outline-warning btn-sm"
