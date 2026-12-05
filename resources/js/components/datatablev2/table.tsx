@@ -180,9 +180,15 @@ export default function Datatable2({
     function handleSubmit(e: FormElement) {
         e.preventDefault();
 
+        const cleanForm = Object.fromEntries(
+            Object.entries(form).filter(function ([key, value]) {
+                return String(value).trim() !== '';
+            }),
+        );
+
         getData({
             routeName: `${String(link.rname)}.index`,
-            data: form,
+            data: cleanForm,
             setSpinner,
             setErrors,
         });
