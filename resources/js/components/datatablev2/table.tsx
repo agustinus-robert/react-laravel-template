@@ -140,13 +140,13 @@ export default function Datatable2({
 
     function handleSubmit(e: FormElement) {
         e.preventDefault();
-        console.log(form);
-        // getData({
-        //     routeName: `${String(link.rname)}.index`,
-        //     data: form,
-        //     setSpinner,
-        //     setErrors,
-        // });
+
+        getData({
+            routeName: `${String(link.rname)}.index`,
+            data: form,
+            setSpinner,
+            setErrors,
+        });
     }
 
     function handleBulkDelete(e: React.MouseEvent<HTMLButtonElement>) {
