@@ -37,7 +37,7 @@ const FrontLayout = ({ children }: { children: React.ReactNode }) => (
     <>{children}</>
 );
 
-const frontUrls = ['/beranda'];
+const frontPages = ['front/home/index'];
 
 createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
@@ -75,13 +75,11 @@ createInertiaApp({
     },
 
     layout: (name) => {
-        const currentUrl = window.location.pathname;
-
         switch (true) {
             case name === 'welcome':
                 return null;
 
-            case frontUrls.includes(currentUrl):
+            case frontPages.includes(name):
                 return FrontLayout;
 
             case name.startsWith('auth/'):
