@@ -86,7 +86,7 @@ export default function Datatable2({
     function deleteOne(id: number) {
         if (confirm('Apakah anda yakin ingin menghapus data ini?')) {
             deleteData({
-                routeName: 'master.brand.destroy',
+                routeName: `${String(link.rname)}.destroy`,
                 params: { id: id },
                 setSpinner,
             });
