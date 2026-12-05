@@ -38,6 +38,7 @@ export function upsertData({
 
 export function getData({ routeName, data, setSpinner, setErrors }: GetData) {
     router.get(route(routeName), data, {
+        preserveState: true,
         ...ajaxCallbacks(),
         onStart: () => {
             setSpinner(true);

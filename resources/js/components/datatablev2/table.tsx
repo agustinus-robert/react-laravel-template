@@ -229,11 +229,19 @@ export default function Datatable2({
 
                             <button
                                 onClick={() => {
+                                    const params = new URLSearchParams(
+                                        window.location.search,
+                                    );
+
+                                    params.delete('modal');
+                                    params.delete('id');
+
                                     router.get(
-                                        route('master.brand.index'),
-                                        {},
+                                        route(`${link.rname}.index`),
+                                        Object.fromEntries(params.entries()),
                                         {
                                             preserveState: true,
+                                            preserveScroll: true,
                                         },
                                     );
                                 }}

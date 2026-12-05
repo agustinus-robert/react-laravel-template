@@ -22,7 +22,7 @@ export function ajaxCallbacks() {
 
                 resetForm?.();
 
-                const modalElement = document.getElementById('exampleModal');
+                const modalElement = document.getElementById('dynamicModal');
 
                 if (modalElement) {
                     const modal = Modal.getInstance(modalElement);
