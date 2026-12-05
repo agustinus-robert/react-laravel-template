@@ -74,11 +74,11 @@ export default function Home() {
                         </p>
 
                         <Link
-                            href="/login"
+                            href={auth.user ? '/dashboard' : '/login'}
                             className="btn btn-primary btn-lg d-inline-flex align-items-center gap-2"
                         >
                             <ShieldCheck size={20} />
-                            Login Admin
+                            {auth.user ? 'Dashboard Admin' : 'Login Admin'}
                         </Link>
                     </div>
                 </div>
