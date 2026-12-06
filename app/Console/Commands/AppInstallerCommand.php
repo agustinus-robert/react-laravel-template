@@ -14,12 +14,17 @@ class AppInstallerCommand extends Command
     public function handle(): int
     {
 
-        $this->info('Generating application key...');
+        $this->info('Checking application key...');
+        if (empty(env('APP_KEY'))) {
+            $this->info('Generating application key...');
 
-        if ($this->call('key:generate', [
-            '--force' => true,
-        ]) !== self::SUCCESS) {
-            return self::FAILURE;
+            if ($this->call('key:generate', [
+                '--force' => true,
+            ]) !== self::SUCCESS) {
+                return self::FAILURE;
+            }
+        } else {
+            $this->info('Application key already exists. Skipping generation.');
         }
         
         /*
