@@ -12,21 +12,7 @@ class AppInstallerCommand extends Command
     protected $description = 'Fresh migrate, import location SQL, migrate modules, and seed database';
 
     public function handle(): int
-    {
-
-        $this->info('Checking application key...');
-        if (empty(env('APP_KEY'))) {
-            $this->info('Generating application key...');
-
-            if ($this->call('key:generate', [
-                '--force' => true,
-            ]) !== self::SUCCESS) {
-                return self::FAILURE;
-            }
-        } else {
-            $this->info('Application key already exists. Skipping generation.');
-        }
-        
+    {  
         /*
         |--------------------------------------------------------------------------
         | 1. Wipe Database

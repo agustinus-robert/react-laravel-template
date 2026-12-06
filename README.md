@@ -84,13 +84,19 @@ Jalankan perintah berikut:
 docker compose up -d --build
 ```
 
-Pantau setelah build sampai vite & app jalan
+Setelah build jadi, jalankan generate key:
+
+```bash
+docker compose exec app php artisan key:generate --force
+```
+
+Lalu masukkan perintah sampai vite & app jalan
 
 ```bash
 docker compose logs -f app
 ```
 
-Setelah muncul informasi "server running" lalu akses:
+Setelah muncul informasi "vite running", "reverb running", "server running", lalu akses:
 
 ```bash
 http://localhost:8000
