@@ -38,6 +38,14 @@ cd laravt
 
 Salin file `.env.example` menjadi `.env`:
 
+**Linux/Mac**
+
+```bash
+cp .env.example .env
+```
+
+**Windows**
+
 ```bash
 cp .env.example .env
 ```
