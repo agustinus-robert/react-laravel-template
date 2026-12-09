@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\Dummy\Controllers\DummyController;
+use Modules\Dummy\App\Http\Controllers\DummyController;
 
 Route::middleware('web')
     ->group(function () {

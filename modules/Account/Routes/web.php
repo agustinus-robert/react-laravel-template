@@ -1,10 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\Account\Controllers\UserController;
-use Modules\Account\Controllers\RoleController;
-use Modules\Account\Controllers\PermissionController;
-use Modules\Account\Controllers\RolePermissionController;
+use Modules\Account\App\Http\Controllers\UserController;
+use Modules\Account\App\Http\Controllers\RoleController;
+use Modules\Account\App\Http\Controllers\PermissionController;
+use Modules\Account\App\Http\Controllers\RolePermissionController;
 
 Route::middleware(['web', 'auth'])
     ->prefix('account')

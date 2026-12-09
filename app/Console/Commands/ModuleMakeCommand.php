@@ -11,14 +11,14 @@ class ModuleMakeCommand extends Command
 
     protected $description = 'Create new module';
 
-    public function handle()
+    public function handle(): int
     {
         $name = ucfirst($this->argument('name'));
 
         $stubPath = base_path('stubs/module');
-        $modulePath = base_path("modules/{$name}");
+        $modulePath = base_path("Modules/{$name}");
 
-        if (! File::exists($stubPath)) {
+        if (! File::isDirectory($stubPath)) {
             $this->error('Stub module tidak ditemukan.');
 
             return self::FAILURE;
@@ -31,6 +31,7 @@ class ModuleMakeCommand extends Command
         }
 
         File::copyDirectory($stubPath, $modulePath);
+
         $this->rename($modulePath, $name);
         $this->replace($modulePath, $name);
 
@@ -41,11 +42,11 @@ class ModuleMakeCommand extends Command
 
     protected function rename(string $path, string $module): void
     {
-        // Rename file dulu
-        foreach (File::allFiles($path) as $file) {
+        $files = collect(File::allFiles($path))
+            ->sortByDesc(fn ($file) => strlen($file->getPathname()));
 
-            $old = $file->getRealPath();
-
+        foreach ($files as $file) {
+            $old = $file->getPathname();
             $new = str_replace('{{Module}}', $module, $old);
 
             if ($old !== $new) {
@@ -53,12 +54,10 @@ class ModuleMakeCommand extends Command
             }
         }
 
-        // Rename folder (dari dalam keluar)
-        $directories = collect(File::directories($path))
-            ->sortDesc();
+        $directories = collect(File::allDirectories($path))
+            ->sortByDesc(fn ($directory) => strlen($directory));
 
         foreach ($directories as $directory) {
-
             $new = str_replace('{{Module}}', $module, $directory);
 
             if ($directory !== $new) {
@@ -77,12 +76,11 @@ class ModuleMakeCommand extends Command
             '{{Namespace}}'     => $namespace,
             '{{NamespaceJson}}' => str_replace('\\', '\\\\', $namespace),
             '{{Route}}'         => strtolower($module),
-            '{{Table}}'         => strtolower($module).'s',
+            '{{Table}}'         => strtolower($module) . 's',
         ];
 
         foreach (File::allFiles($path) as $file) {
-
-            $content = File::get($file->getRealPath());
+            $content = File::get($file->getPathname());
 
             $content = str_replace(
                 array_keys($replace),
@@ -90,7 +88,7 @@ class ModuleMakeCommand extends Command
                 $content
             );
 
-            File::put($file->getRealPath(), $content);
+            File::put($file->getPathname(), $content);
         }
     }
 }
