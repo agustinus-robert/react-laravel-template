@@ -7,6 +7,7 @@ use Illuminate\Routing\Controller;
 use Modules\Dummy\App\Http\Requests\StoreCityRequest;
 use Modules\Dummy\App\Models\City;
 use Modules\Dummy\App\Http\Resources\CityResource;
+use App\Http\Responses\ApiResponse;
 
 class DummyApi extends Controller
 {
@@ -14,25 +15,31 @@ class DummyApi extends Controller
     {
         $dummies = City::with('provinceData')->paginate(10);
 
-        return CityResource::collection($dummies)->additional([
-            'success' => true,
-            'code' => 200,
-            'message' => 'Data retrieved successfully',
-        ]);
+        return ApiResponse::success(
+            'Data berhasil ditemukan.',
+            CityResource::collection($dummies)
+        );
     }
-
+    
     public function store(StoreCityRequest $request)
     {
+        if (City::where('city_name', $request->city_name)->exists()) {
+            return ApiResponse::error(
+                'Nama kota sudah terdaftar.',
+                409,
+                [
+                    'city_name' => $request->city_name,
+                ]
+            );
+        }
+
         $dummy = City::create($request->validated());
 
-        return (new CityResource($dummy))
-            ->additional([
-                'success' => true,
-                'code' => 201,
-                'message' => 'Data created successfully',
-            ])
-            ->response()
-            ->setStatusCode(201);
+        return ApiResponse::success(
+            'Data berhasil ditambahkan.',
+            new CityResource($dummy),
+            201
+        );
     }
 
     public function show(City $dummy)
