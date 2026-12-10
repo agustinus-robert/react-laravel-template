@@ -3,9 +3,9 @@
 namespace Modules\Account\Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Modules\Account\Models\Role;
-use Modules\Account\Models\Permission;
-use Modules\Account\Models\RolePermission;
+use Modules\Account\App\Http\Models\Role;
+use Modules\Account\App\Http\Models\Permission;
+use Modules\Account\App\Http\Models\RolePermission;
 
 class RolePermissionSeeders extends Seeder
 {

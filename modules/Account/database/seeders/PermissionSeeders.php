@@ -3,7 +3,7 @@
 namespace Modules\Account\Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Modules\Account\Models\Permission;
+use Modules\Account\App\Http\Models\Permission;
 use Illuminate\Support\Facades\DB;
 
 class PermissionSeeders extends Seeder

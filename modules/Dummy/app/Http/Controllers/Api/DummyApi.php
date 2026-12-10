@@ -4,16 +4,16 @@ namespace Modules\Dummy\App\Http\Controllers\Api;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Dummy\App\Models\Dummy;
-use Modules\Dummy\App\Http\Resources\DummyResource;
+use Modules\Dummy\App\Models\City;
+use Modules\Dummy\App\Http\Resources\CityResource;
 
 class DummyApi extends Controller
 {
     public function index()
     {
-        $dummies = Dummy::latest()->paginate(10);
+        $dummies = City::with('province')->latest()->paginate(10);
 
-        return DummyResource::collection($dummies);
+        return CityResource::collection($dummies);
     }
 
     public function store(Request $request)
@@ -25,19 +25,19 @@ class DummyApi extends Controller
             'postal_code' => 'nullable|string|max:10',
         ]);
 
-        $dummy = Dummy::create($validated);
+        $dummy = City::create($validated);
 
-        return (new DummyResource($dummy))
+        return (new CityResource($dummy))
             ->response()
             ->setStatusCode(201);
     }
 
-    public function show(Dummy $dummy)
+    public function show(City $dummy)
     {
-        return new DummyResource($dummy);
+        return new CityResource($dummy);
     }
 
-    public function update(Request $request, Dummy $dummy)
+    public function update(Request $request, City $dummy)
     {
         $validated = $request->validate([
             'province' => 'sometimes|required|string|max:255',
@@ -48,10 +48,10 @@ class DummyApi extends Controller
 
         $dummy->update($validated);
 
-        return new DummyResource($dummy);
+        return new CityResource($dummy);
     }
 
-    public function destroy(Dummy $dummy)
+    public function destroy(City $dummy)
     {
         $dummy->delete();
 

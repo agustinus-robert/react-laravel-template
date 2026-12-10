@@ -4,7 +4,7 @@ namespace Modules\Account\Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use Modules\Account\Models\Role;
+use Modules\Account\App\Http\Models\Role;
 
 class RoleUserSeeders extends Seeder
 {

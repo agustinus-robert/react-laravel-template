@@ -2,7 +2,7 @@
 
 namespace Modules\Account\Database\Seeders;
 
-use Modules\Account\Models\Role;
+use Modules\Account\App\Http\Models\Role;
 use Illuminate\Database\Seeder;
 
 class RoleSeeders extends Seeder
