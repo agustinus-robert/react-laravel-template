@@ -12,12 +12,10 @@ class CityResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'province' => new ProvinceResource($this->whenLoaded('province')),
+            'province' => ProvinceResource::make($this->whenLoaded('provinceData')),
             'type' => $this->type,
             'city_name' => $this->city_name,
-            'postal_code' => $this->postal_code,
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
+            'postal_code' => $this->postal_code
         ];
     }
 }

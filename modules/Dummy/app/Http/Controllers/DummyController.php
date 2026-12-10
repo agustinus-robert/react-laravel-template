@@ -4,13 +4,13 @@ namespace Modules\Dummy\App\Http\Controllers;
 
 use Illuminate\Routing\Controller;
 use Modules\Dummy\Events\ProvinceEvent;
-use Modules\Dummy\App\Models\Dummy;
+use Modules\Dummy\App\Models\City;
 use Inertia\Inertia;
 
 class DummyController extends Controller
 {
     public function index(){
-        $dummyCity = Dummy::paginate(10);
+        $dummyCity = City::paginate(10);
         
         return Inertia::render('dummy/example1/index', [
             'cities' => $dummyCity->getCollection()->map(function ($city) {
