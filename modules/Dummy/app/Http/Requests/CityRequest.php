@@ -3,12 +3,22 @@
 namespace Modules\Dummy\App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Dummy\App\Models\City;
 
-class StoreCityRequest extends FormRequest
+class CityRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        $city = $this->route('city');
+        if ($city) {
+            if (! $city instanceof City) {
+                $city = City::find($city);
+            }
+
+            return $city && $this->user()->can('update', $city);
+        }
+
+        return $this->user()->can('create', City::class);
     }
 
     public function rules(): array

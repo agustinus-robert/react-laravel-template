@@ -66,6 +66,8 @@ services:
         environment:
             MYSQL_DATABASE: ${DB_DATABASE:-laravel}
             MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-secret}
+        ports:
+            - '3308:3306'
         volumes:
             - mysql_data:/var/lib/mysql
         healthcheck:

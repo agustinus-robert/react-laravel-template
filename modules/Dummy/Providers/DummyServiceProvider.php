@@ -3,6 +3,11 @@
 namespace Modules\Dummy\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Gate;
+use Modules\Dummy\App\Models\City;
+use Modules\Dummy\App\Models\Province;
+use Modules\Dummy\Policies\CityPolicy;
+use Modules\Dummy\Policies\ProvincePolicy;
 
 class DummyServiceProvider extends ServiceProvider
 {
@@ -29,6 +34,9 @@ class DummyServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        Gate::policy(City::class, CityPolicy::class);
+        Gate::policy(Province::class, ProvincePolicy::class);
+
         $web = $this->modulePath . '/Routes/web.php';
         $api = $this->modulePath . '/Routes/api.php';
 
